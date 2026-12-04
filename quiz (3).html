@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microbial Control Quiz – Chapter 13 (100 MCQs)</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--text:#1d2433;--muted:#5b667a;--line:#e0e5f0;--a:#4f46e5;--ab:#eceafd;--g:#16a34a;--gb:#e6f7ec;--r:#dc2626;--rb:#fde8e8;--y:#ca8a04;--yb:#fdf6dc;--t:#0f9d8a;--o:#e8590c;--shadow:0 2px 12px rgba(30,40,80,.09)}
+:root[data-theme="dark"]{--bg:#10141f;--panel:#1a2030;--text:#e7ebf5;--muted:#9aa5bd;--line:#2b3550;--a:#818cf8;--ab:#23265a;--g:#4ade80;--gb:#10301c;--r:#f87171;--rb:#3a1717;--y:#facc15;--yb:#352c0a;--t:#2dd4bf;--o:#fb923c;--shadow:0 2px 12px rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5,#0f9d8a 55%,#e8590c);color:#fff;padding:26px 18px;text-align:center}
+header h1{margin:0 0 4px;font-size:1.7rem}
+header p{margin:0;opacity:.92}
+.wrap{max-width:840px;margin:0 auto;padding:18px 14px 60px}
+.top{display:flex;justify-content:flex-end;margin-bottom:8px}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:12px;padding:11px 20px;font-weight:600;background:var(--a);color:#fff;box-shadow:var(--shadow)}
+.btn.sec{background:var(--panel);color:var(--text);border:1px solid var(--line)}
+.btn.g{background:var(--g);color:#fff}
+.btn.o{background:var(--o);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.small{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:5px 14px;font-size:.88rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h2{margin:0 0 10px;font-size:1.2rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{display:flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:12px;padding:7px 12px;cursor:pointer;background:var(--bg);user-select:none}
+.chip input{accent-color:var(--a)}
+.chip.c4{border-left:6px solid var(--t)} .chip.c5{border-left:6px solid var(--o)}
+.chip.on{background:var(--ab);border-color:var(--a)}
+.chip small{color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0}
+.row label{display:flex;gap:6px;align-items:center;cursor:pointer}
+select{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+.hide{display:none!important}
+/* quiz */
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--t),var(--a));width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.92rem;color:var(--muted);margin:10px 0 6px}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:700;color:#fff}
+.tag.c4{background:var(--t)} .tag.c5{background:var(--o)}
+.q{font-size:1.15rem;font-weight:600;margin:12px 0 16px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:9px 0;color:var(--text);transition:.12s}
+.opt:hover:not(:disabled){border-color:var(--a);background:var(--ab)}
+.opt b{flex:0 0 28px;height:28px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.opt.sel{border-color:var(--a);background:var(--ab)}
+.opt.sel b{background:var(--a);color:#fff}
+.opt.ok{border-color:var(--g);background:var(--gb)}
+.opt.ok b{background:var(--g);color:#fff}
+.opt.bad{border-color:var(--r);background:var(--rb)}
+.opt.bad b{background:var(--r);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;border-left:6px solid var(--g);background:var(--gb)}
+.fb.bad{border-color:var(--r);background:var(--rb)}
+.fb strong{display:block;margin-bottom:3px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:8px}
+.grid button{height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:.85rem}
+.grid button.cur{outline:3px solid var(--a)}
+.grid button.ans{background:var(--ab);border-color:var(--a)}
+.grid button.ok{background:var(--gb);border-color:var(--g)}
+.grid button.bad{background:var(--rb);border-color:var(--r)}
+/* result */
+.score{display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:center}
+.ring{--p:0;width:170px;height:170px;border-radius:50%;background:conic-gradient(var(--c,var(--g)) calc(var(--p)*1%),var(--line) 0);display:flex;align-items:center;justify-content:center}
+.ring div{width:134px;height:134px;border-radius:50%;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font-size:2rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;min-width:260px}
+.stats div{text-align:center;border-radius:12px;padding:10px}
+.stats .s1{background:var(--gb);color:var(--g)} .stats .s2{background:var(--rb);color:var(--r)} .stats .s3{background:var(--yb);color:var(--y)}
+.stats b{display:block;font-size:1.6rem}
+.lb{margin:10px 0}
+.lb .h{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:3px}
+.lb .bar{height:12px}
+.rv{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--bg)}
+.rv.bad{border-left:6px solid var(--r)} .rv.ok{border-left:6px solid var(--g)} .rv.un{border-left:6px solid var(--y)}
+.rv p{margin:4px 0}
+.yours{color:var(--r);font-weight:600} .right{color:var(--g);font-weight:600}
+.tag.c23{background:var(--a)}.chip.c23{border-left:6px solid var(--a)}
+</style>
+</head>
+<body>
+<header>
+  <h1>🧪 Microbial Control Quiz</h1>
+  <p>Chapter 23 · Physical &amp; Chemical Control of Microbes · 100 multiple-choice questions · exam-style</p>
+</header>
+
+<div class="wrap">
+  <div class="top" style="justify-content:space-between"><a class="small" href="index.html" style="text-decoration:none;color:inherit">← Study guide</a><button class="small" id="theme">🌓 Dark / Light</button></div>
+
+  <!-- MENU -->
+  <div id="menu">
+    <div class="card">
+      <h2>1) Choose the lessons</h2>
+      <div class="row">
+        <button class="small" id="selAll">Select all</button>
+        <button class="small" id="selC4">23.1 + 23.3</button>
+        <button class="small" id="selC5">23.2 only</button>
+      </div>
+      <div class="chips" id="chips"></div>
+      <p id="avail" style="color:var(--muted);margin:6px 0 0"></p>
+    </div>
+    <div class="card">
+      <h2>2) Choose the mode</h2>
+      <div class="row">
+        <label><input type="radio" name="mode" value="study" checked> <b>Study mode</b> – see right/wrong and the explanation after each question</label>
+      </div>
+      <div class="row">
+        <label><input type="radio" name="mode" value="exam"> <b>Exam mode</b> – no feedback until the end, then full review</label>
+      </div>
+      <div class="row">
+        <label><input type="checkbox" id="shuf" checked> Shuffle question order</label>
+        <label>Number of questions:
+          <select id="count"><option value="0">All selected</option><option value="25">25</option><option value="50">50</option></select>
+        </label>
+      </div>
+    </div>
+    <button class="btn" id="start" style="width:100%;font-size:1.1rem">▶ Start quiz</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="hide">
+    <div class="card">
+      <div class="meta"><span id="qnum"></span><span id="qtag"></span><span id="live"></span></div>
+      <div class="bar"><i id="pb"></i></div>
+      <div class="q" id="qtext"></div>
+      <div id="opts"></div>
+      <div id="fb"></div>
+      <div class="nav">
+        <button class="btn sec" id="prev">← Previous</button>
+        <button class="btn" id="next">Next →</button>
+      </div>
+    </div>
+    <div class="card">
+      <details><summary style="cursor:pointer;font-weight:600">🧭 Question navigator</summary><div class="grid" id="grid"></div></details>
+      <div class="row" style="margin-top:12px"><button class="btn o" id="finish">Finish &amp; see result</button><button class="small" id="quit">Quit to menu</button></div>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="result" class="hide"></div>
+</div>
+
+<script>
+var D=[];
+function Q(l,q,c,a,b,d,e){D.push({l:l,q:q,o:[c,a,b,d],e:e});}
+/* ---------- 23.1 General principles ---------- */
+Q("23.1","Sterilization is the destruction of:","all living microbes, including spores and viruses","only pathogenic bacteria","only vegetative bacterial cells","most microbes but not viruses","Sterilization destroys ALL living microbes including spores and viruses.");
+Q("23.1","Agents that kill microbes are called:","microbicidal agents (germicides)","microbiostatic agents","sanitizers only","antibiotics only","-tide = 'kill'; microbicidal agents are germicides.");
+Q("23.1","An agent that specifically kills fungi is:","fungicidal","fungistatic","bactericidal","bacteriostatic","Fungicidal kills fungi.");
+Q("23.1","An agent that specifically inhibits the growth of bacteria is:","bacteriostatic","bactericidal","fungicidal","germicidal","-static agents inhibit growth.");
+Q("23.1","The suffix -static means:","remain in place","kill","wash away","dissolve","-static = 'remain in place'.");
+Q("23.1","Why do sterile objects need protection after sterilization?","Exposed to air they are contaminated again","They continue to produce spores","Sterilization wears off in water","They absorb nutrients","Once exposed to air and surroundings they pick up microbes again.");
+Q("23.1","Sanitization involves procedures that:","reduce the numbers of pathogens or inhibit their growth","kill every microbe including spores","only remove visible dirt","eliminate viruses completely","Sanitization reduces or discourages growth of pathogens.");
+Q("23.1","After sanitization, given enough time the remaining pathogens could:","grow and cause spoilage or a health problem","never grow again","turn into spores immediately","become harmless","Sanitization does not kill everything.");
+Q("23.1","A canning company uses sterilization to kill microbes on:","the vegetables and in the tin can","only the vegetables","only the can lid","only the label","Both the food and the container are sterilized.");
+Q("23.1","Many chemical agents are microbiostatic, which means they:","reduce microbial numbers or inhibit their growth","always sterilize","only work on viruses","dissolve spores","Static = inhibit/reduce.");
+Q("23.1","Which pair is correctly matched?","bactericidal – kills bacteria","fungistatic – kills fungi","germicide – inhibits only","sterilization – reduces numbers only","Bactericidal kills bacteria.");
+Q("23.1","Which procedure removes ALL life including spores and viruses?","Sterilization","Sanitization","Degerming","Pasteurization","Only sterilization.");
+Q("23.1","Many physical and chemical agents can destroy microbes on:","nonliving materials or the skin surface","only the inside of the body","only liquids","only soil","The text says nonliving materials or the skin surface.");
+
+/* ---------- 23.2a heat basics, incineration, dry/moist, boiling ---------- */
+Q("23.2a","Which are the physical methods of microbial control named in 23.2?","Temperature, radiation, osmotic pressure and filtration","Antiseptics and disinfectants","Antibiotics and vaccines","Phenol and alcohol","Chemical agents are antiseptics and disinfectants.");
+Q("23.2a","Heat kills microbes when the temperature is:","above their temperature range for growth or replication","equal to their optimum growth temperature","just below freezing","exactly 25°C","Heat above the growth range kills.");
+Q("23.2a","Which is NOT stated as an effect of high temperature on microbes?","Dissolving the cell wall in alcohol","Denaturing enzymes and proteins","Denaturing nucleic acids","Driving off water","Heat denatures proteins/nucleic acids and drives off water.");
+Q("23.2a","Heat as a control method is described as:","fast, reliable and relatively inexpensive","slow but cheap","expensive but fast","unreliable","The text says heat is fast, reliable and relatively inexpensive.");
+Q("23.2a","Mycobacterium tuberculosis is destroyed at 65°C in about:","2 minutes","30 minutes","a few seconds","2 hours","58°C 30 min; 65°C 2 min; 72°C a few seconds.");
+Q("23.2a","Mycobacterium tuberculosis is destroyed at 58°C in:","30 minutes","2 minutes","a few seconds","5 hours","30 min at 58°C.");
+Q("23.2a","The time necessary to kill a population at a given temperature is the:","thermal death time","thermal death point","incubation period","generation time","TDT.");
+Q("23.2a","The minimal temperature at which a species dies in a given time is the:","thermal death point","thermal death time","decimal reduction","phenol coefficient","TDP.");
+Q("23.2a","The flame of a Bunsen burner is used to sterilize the:","bacteriological loop","autoclave","agar plate","microscope lens","The loop is flamed for a few seconds.");
+Q("23.2a","Why is the lip of a culture tube flamed?","To destroy organisms that contacted the lip","To melt the agar","To dry the label","To cool the tube","Flaming destroys organisms on the lip.");
+Q("23.2a","Anthrax-infected cattle carcasses are incinerated because:","anthrax spores cannot be adequately destroyed by other means","anthrax is a virus","the meat is valuable","burning produces vaccine","Spores resist other methods.");
+Q("23.2a","Mass incineration of thousands of British cattle in 2001 was done to stop:","foot-and-mouth disease","anthrax","plague","rabies","2001 foot-and-mouth outbreak.");
+Q("23.2a","The hot-air oven sterilizes by radiating:","dry heat","steam","ultraviolet light","chemical vapor","It uses dry heat.");
+Q("23.2a","At 160°C, how long is needed in a hot-air oven to destroy bacterial spores?","2 hours","15 minutes","4 minutes","30 seconds","160°C (320°F) for two hours.");
+Q("23.2a","Why are temperatures higher than 160°C not recommended in the hot-air oven?","Wrapping paper chars at 180°C","Glassware melts at 100°C","Spores become resistant","Oil evaporates","Paper wrapping chars at 180°C.");
+Q("23.2a","Which materials are suitable for hot-air sterilization?","Dry powders and water-free oily substances","IV solutions","Plastic gowns","Bacteriological media","Dry powders, oily substances, glassware.");
+Q("23.2a","An advantage of dry heat over steam is that it:","does not corrode sharp instruments","penetrates faster","works at lower temperature","needs less time","It does not corrode sharp instruments or erode ground glass.");
+Q("23.2a","Dry heat kills microbes mainly by:","oxidizing proteins and creating an arid internal environment","denaturing proteins by water","creating ions","DNA cross-linking","Oxidation reactions and arid environment burn microbes slowly.");
+Q("23.2a","Moist heat penetrates better than dry heat because:","water molecules conduct heat better than air","it is hotter","it creates free radicals","it contains chemicals","Water conducts heat better than air.");
+Q("23.2a","Moist heat kills microorganisms by:","denaturing their proteins","oxidizing lipids","forming thymine dimers","dehydration by salt","Denaturation of proteins.");
+Q("23.2a","Boiling water is NOT regarded as a sterilizing agent because:","spores and viruses may survive","it is too cold","it damages glass","it is too expensive","Destruction of spores and viruses cannot always be assured.");
+Q("23.2a","Large concentrations of hepatitis A virus in boiling water may require up to:","30 minutes","10 seconds","2 minutes","3 hours","Fungal spores, protozoal cysts, large HAV: up to 30 minutes.");
+
+/* ---------- 23.2b autoclave, Tyndall, pasteurization ---------- */
+Q("23.2b","If boiling must be used, what is the recommended minimum exposure?","30 minutes","1 minute","10 seconds","2 hours","Minimum 30 minutes, longer at high altitude.");
+Q("23.2b","What is added at 2% to improve boiling efficiency?","Baking soda","Salt","Alcohol","Phenol","Baking soda at 2 percent.");
+Q("23.2b","The most dependable method of sterilization is:","moist heat in the form of pressurized steam","boiling","hot-air oven for 10 minutes","pasteurization","The autoclave.");
+Q("23.2b","In an autoclave the sterilizing agent is:","moist heat, not pressure","pressure itself","the vacuum","chemical vapor","Pressure just raises the temperature.");
+Q("23.2b","In a closed system, increasing the pressure of steam:","increases its temperature","lowers its temperature","does not change temperature","turns it into ice","Pressure and temperature of a gas rise together.");
+Q("23.2b","The temperature in a standard autoclave cycle rises to:","121.5°C","100°C","160°C","72°C","121.5°C.");
+Q("23.2b","The time to destroy the most resistant bacterial species in an autoclave is about:","15 minutes","2 hours","4 seconds","24 hours","About 15 minutes; denser objects up to 30.");
+Q("23.2b","Dense objects in an autoclave may require up to:","30 minutes","1 hour","5 minutes","3 days","Up to 30 minutes.");
+Q("23.2b","Which item can NOT be treated in an autoclave?","Oily substances","Glassware","Surgical instruments","Bacteriological media","Oily substances do not mix with water.");
+Q("23.2b","Which is a disadvantage of autoclaving?","Plasticware melts and sharp instruments become dull","It needs several days","It cannot kill spores","It leaves toxic residues","Plastics melt; sharp instruments dull.");
+Q("23.2b","The prevacuum autoclave uses saturated steam at:","132–134°C","100–105°C","50–60°C","160°C","132–134°C and 28–30 lb/in².");
+Q("23.2b","The sterilization time in the prevacuum autoclave can be as little as:","4 minutes","15 minutes","1 hour","24 hours","As little as four minutes.");
+Q("23.2b","A major advantage of the prevacuum autoclave is:","minimal exposure time and a shorter cycle","lower temperature","no steam needed","it handles oils","Minimal exposure time and reduced cycle time.");
+Q("23.2b","Fractional sterilization is also called:","tyndallization","pasteurization","irradiation","filtration","After John Tyndall.");
+Q("23.2b","On the first day of fractional sterilization, steam kills most organisms except:","bacterial spores","viruses","fungi","protozoa","Spores survive and are stimulated to germinate.");
+Q("23.2b","During overnight incubation in fractional sterilization:","germinated cells multiply","spores die","viruses are inactivated","pressure builds up","Cells multiply and are killed on day 2.");
+Q("23.2b","How many days does fractional sterilization take?","Three","One","Seven","Two weeks","Steam on three successive days.");
+Q("23.2b","Pasteurization is used to:","reduce bacteria in liquids such as milk and destroy spoilage/disease organisms","sterilize milk completely","kill all spores in milk","remove viruses by filtration","It reduces but does not sterilize.");
+Q("23.2b","Flash pasteurization uses:","71.6°C for 15 seconds","82°C for 3 seconds","63°C for 30 min","121°C for 15 min","Flash = 71.6°C, 15 s.");
+Q("23.2b","Ultra-pasteurization uses:","82°C for 3 seconds","71.6°C for 15 seconds","132°C for 4 minutes","160°C for 2 hours","Ultra = 82°C for 3 s.");
+
+/* ---------- 23.2c filtration, radiation, osmotic ---------- */
+Q("23.2c","Filtration is best described as a:","mechanical method that removes microorganisms from a solution","chemical method","heat method","radiation method","Filters physically remove microbes.");
+Q("23.2c","Which of these is NOT a liquid purified by filtration in the text?","Concentrated sulfuric acid","Beverages","Toxoids","Blood solutions","Beverages, media, toxoids, pharmaceuticals, blood solutions.");
+Q("23.2c","Filters became essential for separating ____ from other microorganisms.","viruses","fungi","protozoa","algae","Viruses.");
+Q("23.2c","The Seitz filter is typified as:","an inorganic filter of porcelain or ground glass","an organic filter of diatoms","a membrane of polycarbonate","a HEPA filter","Seitz = inorganic pad.");
+Q("23.2c","The Berkefeld filter uses:","diatomaceous earth","porcelain","cellulose acetate","sand only","Diatomaceous earth.");
+Q("23.2c","Organic filters are advantageous because:","organic molecules of the filter attract organic components of microorganisms","they are made of glass","they are cheaper than all others","they are reusable forever","Attraction of organic components.");
+Q("23.2c","A membrane filter is a pad of:","cellulose acetate or polycarbonate","porcelain","diatomaceous earth","metal","Cellulose acetate or polycarbonate.");
+Q("23.2c","HEPA stands for:","high-efficiency particulate air","heat-exposed protein agent","hospital equipment for pathogen action","highly effective pasteurization apparatus","High-efficiency particulate air filter.");
+Q("23.2c","A HEPA filter removes over 99% of particles larger than:","0.3 µm","30 µm","3 mm","0.003 µm","Over 99% of particles with diameter larger than 0.3 µm.");
+Q("23.2c","HEPA-filtered air is used in:","surgical units and burn units","kitchens only","swimming pools","wine cellars","Surgical units and specialized treatment facilities such as burn units.");
+Q("23.2c","Ultraviolet light has a wavelength between:","100 and 400 nm","400 and 700 nm","1 and 10 nm","1 and 10 µm","UV: 100–400 nm.");
+Q("23.2c","The UV wavelength most destructive to bacterial cells is about:","265 nm","100 nm","400 nm","700 nm","About 265 nm.");
+Q("23.2c","UV kills bacteria because cellular DNA absorbs it and:","adjacent thymine molecules link together","adenine is deleted","phosphate is removed","the cell wall dissolves","Thymine dimers.");
+Q("23.2c","Linked thymines cannot encode ____ on messenger RNA.","adenine","guanine","cytosine","uracil","Linked thymine molecules cannot encode adenine on mRNA.");
+Q("23.2c","A limitation of UV light is that it:","does not penetrate liquids or solids","penetrates deeply and harms all cells equally","only works at night","cannot damage DNA","UV does not penetrate liquids or solids.");
+Q("23.2c","Which radiations are called ionizing?","X rays and gamma rays","UV and visible light","Radio waves","Infrared","They force electrons out of their shells.");
+Q("23.2c","X rays and gamma rays have wavelengths:","shorter than UV light","longer than UV light","equal to visible light","equal to 265 nm","Shorter than UV.");
+Q("23.2c","In ionizing radiation, ions combine mainly with ____ to generate free radicals.","cellular water","proteins only","lipids only","glucose","Free radicals form from cellular water.");
+Q("23.2c","Ionizing radiation is used to sterilize:","vitamins, hormones, antibiotics, plastics and sutures","boiling water","only soil","only surfaces of lakes","Heat-sensitive pharmaceuticals, plastics, suture materials.");
+Q("23.2c","Food irradiation is used in more than ____ countries for over 100 food items.","40","4","400","4000","More than 40 countries.");
+Q("23.2c","Which sources did the FDA approve for preserving poultry in the early 1990s?","Cobalt-60 and cesium-137","Uranium-235","Radium-226","UV lamps","Cobalt-60 and cesium-137.");
+Q("23.2c","In 1997 the FDA extended irradiation approval to:","red meats such as beef, lamb and pork","fresh milk","bottled water","canned vegetables","Red meats.");
+Q("23.2c","Preservation by salting works by:","osmosis: water leaves the microorganisms","pH change","UV exposure","filtration","Water diffuses toward the high salt concentration.");
+Q("23.2c","Which organisms may remain on the surface of salted or sugared foods?","Molds and yeasts","Spore-free bacteria only","Viruses only","None","Fungi tolerate low water and high sugar.");
+Q("23.2c","Highly sugared foods such as jams are preserved by:","osmotic pressure","filtration","UV","autoclaving","Same effect as salting, with sucrose.");
+
+/* ---------- 23.3 chemical control ---------- */
+Q("23.3","The process of destroying pathogens is called:","disinfection","sterilization","pasteurization","filtration","Disinfection.");
+Q("23.3","A chemical agent used on a lifeless object such as a tabletop is a:","disinfectant","antiseptic","antibiotic","vaccine","Lifeless = disinfectant.");
+Q("23.3","A chemical used on living tissue is an:","antiseptic","disinfectant","sterilant","filter","Living = antiseptic.");
+Q("23.3","Antiseptics and disinfectants are usually:","bactericidal","only fungistatic","only viricidal","inactive","Usually bactericidal.");
+Q("23.3","Bactericidal chemicals kill by:","inactivating the major enzymes of the organism","slowing minor reactions","forming spores","creating ions","They inactivate major enzymes and interfere with metabolism.");
+Q("23.3","Bacteriostatic chemicals:","disrupt minor chemical reactions and slow metabolism","kill instantly","create vacuum","form thymine dimers","Longer time between cell divisions.");
+Q("23.3","A bacteriostatic chemical results in:","a longer time between cell divisions","immediate lysis","faster division","spore formation","Slower metabolism.");
+Q("23.3","The word sepsis comes from seps meaning:","putrid","clean","kill","blood","Seps = 'putrid'.");
+Q("23.3","Septicemia means:","microbial infection of the blood","absence of microbes","skin disinfection","sterile water","Microbial infection of the blood.");
+Q("23.3","Asepsis means:","free of contaminating microorganisms","microbial infection of blood","against infection","reduced microbes","Free of contamination.");
+Q("23.3","To sanitize an object means to:","reduce the microbial population to a safe level by public health standards","kill every microbe","only wipe it","irradiate it","Sanitization to safe levels.");
+Q("23.3","To degerm an object means:","merely to remove organisms from its surface","to sterilize it","to dissolve it in acid","to freeze it","Degerm = remove from surface.");
+Q("23.3","Which is NOT a property of a good antiseptic or disinfectant?","Highly toxic to humans","Kills or slows microbial growth","Soluble in water","Effective in diluted form","It should be nontoxic to humans/animals.");
+Q("23.3","A good antiseptic/disinfectant should have:","a substantial shelf life","a very short shelf life","no solubility in water","action only after days","Soluble with substantial shelf life.");
+Q("23.3","Using an agent in much diluted form and with short action time helps to:","minimize toxic side effects","increase toxicity","raise the cost","prevent action","Dilute and fast minimize toxic effects.");
+Q("23.3","The phenol coefficient (PC) compares a chemical agent with:","phenol under identical conditions","alcohol","chlorine","heat","PC compares to phenol.");
+Q("23.3","A PC higher than 1 means the chemical is:","more effective than phenol","less effective than phenol","equal to phenol","not a disinfectant","PC > 1 = better than phenol.");
+Q("23.3","Antiseptic B has a PC of 0.28. This means it is:","poorer than phenol","better than phenol","identical to phenol","toxic only","PC < 1 = poorer.");
+Q("23.3","Antiseptic A has a PC of 78.5 and B has 0.28. Which statement is correct?","A is far more effective than B","B is far more effective than A","They are equal","A is poorer than phenol","A's disinfecting ability is much greater.");
+Q("23.3","Why are PC numbers used relative to each other rather than to phenol?","Phenol is allergenic and irritating to tissues so is rarely used concentrated","Phenol is too weak","Phenol is a gas","Phenol is a spore","Phenol irritates tissues.");
+
+
+/* ================= APP ================= */
+var NAMES={"23.1":"General principles","23.2a":"Heat basics, dry/moist heat, boiling","23.2b":"Autoclave, Tyndallization, pasteurization","23.2c":"Filtration, radiation, osmotic pressure","23.3":"Chemical control"};
+var LES=Object.keys(NAMES);
+function $(id){return document.getElementById(id)}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var S={list:[],i:0,mode:"study",t0:0};
+
+/* theme */
+(function(){try{var t=localStorage.getItem("mc-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+$("theme").onclick=function(){var r=document.documentElement;var n=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("mc-theme",n);}catch(e){}};
+
+/* menu chips */
+function buildChips(){
+  var h="";
+  LES.forEach(function(l){
+    var n=D.filter(function(q){return q.l===l}).length;
+    h+='<label class="chip c23 on"><input type="checkbox" value="'+l+'" checked> <span><b>'+l+'</b> '+NAMES[l]+' <small>('+n+')</small></span></label>';
+  });
+  $("chips").innerHTML=h;
+  [].forEach.call($("chips").querySelectorAll("input"),function(c){c.onchange=function(){c.parentNode.classList.toggle("on",c.checked);avail();};});
+  avail();
+}
+function selected(){return [].filter.call($("chips").querySelectorAll("input"),function(c){return c.checked}).map(function(c){return c.value});}
+function avail(){var s=selected();var n=D.filter(function(q){return s.indexOf(q.l)>=0}).length;$("avail").textContent=n+" questions available in your selection (bank total: "+D.length+")";$("start").disabled=n===0;}
+function setSel(f){[].forEach.call($("chips").querySelectorAll("input"),function(c){c.checked=f(c.value);c.parentNode.classList.toggle("on",c.checked);});avail();}
+$("selAll").onclick=function(){setSel(function(){return true})};
+$("selC4").onclick=function(){setSel(function(v){return v==="23.1"||v==="23.3"})};
+$("selC5").onclick=function(){setSel(function(v){return v.indexOf("23.2")===0})};
+
+function prepare(src){
+  return src.map(function(q,ix){
+    var o=q.o.map(function(t,k){return {t:t,ok:k===0}});
+    return {l:q.l,q:q.q,e:q.e,o:shuffle(o),pick:null};
+  });
+}
+function begin(items){
+  S.mode=document.querySelector('input[name="mode"]:checked').value;
+  var list=items.slice();
+  if($("shuf").checked)shuffle(list);
+  var cnt=parseInt($("count").value,10);
+  if(cnt>0&&cnt<list.length)list=list.slice(0,cnt);
+  S.list=prepare(list);S.i=0;S.t0=Date.now();
+  $("menu").classList.add("hide");$("result").classList.add("hide");$("quiz").classList.remove("hide");
+  render();window.scrollTo(0,0);
+}
+$("start").onclick=function(){var s=selected();begin(D.filter(function(q){return s.indexOf(q.l)>=0}));};
+
+/* render question */
+var LET=["A","B","C","D"];
+function render(){
+  var it=S.list[S.i],n=S.list.length;
+  $("qnum").textContent="Question "+(S.i+1)+" / "+n;
+  $("qtag").innerHTML='<span class="tag c23">'+it.l+' · '+NAMES[it.l]+'</span>';
+  $("pb").style.width=((S.i+1)/n*100)+"%";
+  $("qtext").innerHTML=it.q;
+  var h="";
+  it.o.forEach(function(o,k){h+='<button class="opt" data-k="'+k+'"><b>'+LET[k]+'</b><span>'+o.t+'</span></button>';});
+  $("opts").innerHTML=h;
+  $("fb").innerHTML="";
+  var btns=$("opts").querySelectorAll(".opt");
+  [].forEach.call(btns,function(b){b.onclick=function(){choose(parseInt(b.getAttribute("data-k"),10));};});
+  paint();
+  $("prev").disabled=S.i===0;
+  var last=S.i===n-1;
+  $("next").textContent=last?"Finish ✔":"Next →";
+  $("next").disabled=(S.mode==="study"&&it.pick===null);
+  buildGrid();live();
+}
+function paint(){
+  var it=S.list[S.i];
+  var btns=$("opts").querySelectorAll(".opt");
+  [].forEach.call(btns,function(b,k){
+    b.classList.remove("sel","ok","bad");b.disabled=false;
+    if(it.pick===null)return;
+    if(S.mode==="study"){
+      b.disabled=true;
+      if(it.o[k].ok)b.classList.add("ok");
+      else if(k===it.pick)b.classList.add("bad");
+    }else if(k===it.pick)b.classList.add("sel");
+  });
+  if(S.mode==="study"&&it.pick!==null){
+    var good=it.o[it.pick].ok;
+    var right=LET[it.o.findIndex(function(o){return o.ok})];
+    $("fb").innerHTML='<div class="fb '+(good?"":"bad")+'"><strong>'+(good?"✅ Correct!":"❌ Wrong – the correct answer is "+right)+'</strong>'+it.e+'</div>';
+  }else $("fb").innerHTML="";
+}
+function choose(k){
+  var it=S.list[S.i];
+  if(S.mode==="study"&&it.pick!==null)return;
+  it.pick=k;paint();
+  $("next").disabled=false;
+  buildGrid();live();
+}
+function live(){
+  if(S.mode!=="study"){var a=S.list.filter(function(x){return x.pick!==null}).length;$("live").textContent="Answered: "+a+" / "+S.list.length;return;}
+  var d=S.list.filter(function(x){return x.pick!==null});
+  var c=d.filter(function(x){return x.o[x.pick].ok}).length;
+  $("live").textContent="Score so far: "+c+" / "+d.length;
+}
+function buildGrid(){
+  var h="";
+  S.list.forEach(function(it,k){
+    var c="";
+    if(it.pick!==null)c=S.mode==="study"?(it.o[it.pick].ok?"ok":"bad"):"ans";
+    if(k===S.i)c+=" cur";
+    h+='<button class="'+c+'" data-i="'+k+'">'+(k+1)+'</button>';
+  });
+  $("grid").innerHTML=h;
+  [].forEach.call($("grid").querySelectorAll("button"),function(b){b.onclick=function(){S.i=parseInt(b.getAttribute("data-i"),10);render();};});
+}
+$("prev").onclick=function(){if(S.i>0){S.i--;render();}};
+$("next").onclick=function(){
+  if(S.i<S.list.length-1){S.i++;render();window.scrollTo(0,0);}
+  else finish();
+};
+$("finish").onclick=function(){finish();};
+$("quit").onclick=function(){if(confirm("Quit and return to the menu? Your progress will be lost.")){showMenu();}};
+function showMenu(){$("quiz").classList.add("hide");$("result").classList.add("hide");$("menu").classList.remove("hide");window.scrollTo(0,0);}
+
+document.addEventListener("keydown",function(e){
+  if($("quiz").classList.contains("hide"))return;
+  var k={"1":0,"2":1,"3":2,"4":3,"a":0,"b":1,"c":2,"d":3}[e.key.toLowerCase()];
+  if(k!==undefined){choose(k);return;}
+  if((e.key==="Enter"||e.key==="ArrowRight")&&!$("next").disabled){$("next").click();}
+  if(e.key==="ArrowLeft"&&!$("prev").disabled){$("prev").click();}
+});
+
+/* results */
+function finish(){
+  var un=S.list.filter(function(x){return x.pick===null}).length;
+  if(un>0&&!confirm("You have "+un+" unanswered question(s). Finish anyway? They will count as wrong.")){return;}
+  var n=S.list.length;
+  var right=S.list.filter(function(x){return x.pick!==null&&x.o[x.pick].ok}).length;
+  var wrong=S.list.filter(function(x){return x.pick!==null&&!x.o[x.pick].ok}).length;
+  var pct=Math.round(right/n*100);
+  var secs=Math.round((Date.now()-S.t0)/1000);
+  var tm=Math.floor(secs/60)+" min "+(secs%60)+" s";
+  var col=pct>=75?"var(--g)":(pct>=60?"var(--y)":"var(--r)");
+  var msg=pct>=90?"🏆 Excellent! You are ready for a hard exam.":pct>=75?"👏 Very good – review the missed questions and you're set.":pct>=60?"👍 Good, but revise the lessons with the lowest scores below.":"📚 Keep studying – go back to the study guide and retry the weak lessons.";
+  var per={};
+  S.list.forEach(function(x){var p=per[x.l]||(per[x.l]={t:0,r:0});p.t++;if(x.pick!==null&&x.o[x.pick].ok)p.r++;});
+  var h='<div class="card"><h2 style="text-align:center">📊 Your result</h2><div class="score"><div class="ring" style="--p:'+pct+';--c:'+col+'"><div><b>'+pct+'%</b><span>'+right+' / '+n+'</span></div></div>'
+   +'<div><div class="stats"><div class="s1"><b>'+right+'</b>Correct</div><div class="s2"><b>'+wrong+'</b>Wrong</div><div class="s3"><b>'+un+'</b>Skipped</div></div><p style="text-align:center;color:var(--muted);margin:10px 0 0">Time: '+tm+'</p></div></div>'
+   +'<p style="text-align:center;font-weight:600;font-size:1.1rem">'+msg+'</p></div>';
+  h+='<div class="card"><h2>Score by lesson</h2>';
+  LES.forEach(function(l){var p=per[l];if(!p)return;var pc=Math.round(p.r/p.t*100);var c=pc>=75?"var(--g)":pc>=60?"var(--y)":"var(--r)";
+    h+='<div class="lb"><div class="h"><span><b>'+l+'</b> '+NAMES[l]+'</span><span>'+p.r+'/'+p.t+' ('+pc+'%)</span></div><div class="bar"><i style="width:'+pc+'%;background:'+c+'"></i></div></div>';});
+  h+='</div><div class="card"><div class="row">'
+   +'<button class="btn g" id="rWrong"'+((wrong+un)===0?" disabled":"")+'>🔁 Retry wrong / skipped only</button>'
+   +'<button class="btn" id="rAgain">🔄 Restart same set</button>'
+   +'<button class="btn sec" id="rMenu">🏠 Back to menu</button></div></div>';
+  h+='<div class="card"><h2>✅ Check your answers</h2><div class="row"><button class="small" id="fAll">Show all</button><button class="small" id="fBad">Show wrong / skipped only</button></div><div id="review"></div></div>';
+  $("result").innerHTML=h;
+  $("quiz").classList.add("hide");$("result").classList.remove("hide");
+  function review(onlyBad){
+    var r="";
+    S.list.forEach(function(x,k){
+      var ok=x.pick!==null&&x.o[x.pick].ok;
+      if(onlyBad&&ok)return;
+      var cls=ok?"ok":(x.pick===null?"un":"bad");
+      var right=x.o.filter(function(o){return o.ok})[0].t;
+      r+='<div class="rv '+cls+'"><p><b>Q'+(k+1)+'.</b> <span class="tag c23">'+x.l+'</span> '+x.q+'</p>';
+      if(x.pick===null)r+='<p class="yours">⚠ Not answered</p>';
+      else if(!ok)r+='<p class="yours">Your answer: '+x.o[x.pick].t+'</p>';
+      r+='<p class="right">✔ Correct answer: '+right+'</p><p style="color:var(--muted)">'+x.e+'</p></div>';
+    });
+    $("review").innerHTML=r||'<p>🎉 Nothing to show – all answers were correct!</p>';
+  }
+  review(false);
+  $("fAll").onclick=function(){review(false)};
+  $("fBad").onclick=function(){review(true)};
+  $("rMenu").onclick=showMenu;
+  $("rAgain").onclick=function(){
+    S.list.forEach(function(x){x.pick=null;shuffle(x.o);});
+    if($("shuf").checked)shuffle(S.list);
+    S.i=0;S.t0=Date.now();$("result").classList.add("hide");$("quiz").classList.remove("hide");render();window.scrollTo(0,0);
+  };
+  $("rWrong").onclick=function(){
+    var bad=S.list.filter(function(x){return x.pick===null||!x.o[x.pick].ok});
+    S.list=bad.map(function(x){return {l:x.l,q:x.q,e:x.e,o:shuffle(x.o.map(function(o){return {t:o.t,ok:o.ok}})),pick:null};});
+    S.i=0;S.t0=Date.now();$("result").classList.add("hide");$("quiz").classList.remove("hide");render();window.scrollTo(0,0);
+  };
+  window.scrollTo(0,0);
+}
+
+buildChips();
+
+</script>
+</body>
+</html>
